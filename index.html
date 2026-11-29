@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOPNOSHIKHOR ADMISSION CARE</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f3f6fc;color:#17243b}
+header{background:#102c50;color:white;text-align:center;padding:28px 12px}
+header h1{margin:0;font-size:25px}
+header p{color:#d5e5ff}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;background:#173c68;padding:12px}
+button{border:0;border-radius:8px;padding:11px 16px;background:#1768c5;color:white;font-weight:bold;cursor:pointer;margin:3px}
+nav button{background:#fff;color:#173c68}
+button:disabled{opacity:.5}
+.container{max-width:850px;margin:20px auto;padding:15px}
+.card{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 14px #0000000d}
+.hero{background:linear-gradient(135deg,#102c50,#2378c9);color:white;text-align:center;padding:45px 18px;border-radius:15px}
+.hero h2{font-size:28px;color:white}
+h2,h3{color:#173c68}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd5e1;border-radius:8px;font-size:16px}
+textarea{min-height:100px;resize:vertical}
+label{font-weight:bold}
+.option{display:block;background:#f0f5fc;padding:12px;margin:9px 0;border-radius:8px;cursor:pointer}
+.option input{width:auto;margin:0 8px 0 0}
+.question{padding:15px 0;border-bottom:1px solid #ddd}
+.hidden{display:none!important}
+.stat{display:inline-block;background:#eaf2ff;padding:10px;border-radius:8px;margin:5px}
+#timer{font-size:22px;font-weight:bold;color:#d33}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #ddd;padding:9px;text-align:left}
+th{background:#eaf2ff}
+footer{text-align:center;padding:20px;background:#102c50;color:white}
+.small{font-size:13px;color:#65758b}
+.special-card{background:#163c60;color:white;padding:20px;margin:15px 0;border-radius:12px;text-align:center}
+.special-card h3{color:#ffd166}
+.special-card p{color:white}
+.premium-content{background:#f5f8ff;border:1px solid #dce6f5;border-radius:10px;padding:15px;margin:12px 0}
+.premium-content h3{margin-top:0}
+.message{padding:10px;border-radius:8px;background:#edf4ff;margin:10px 0}
+.admin-box{background:#f0f5fc;padding:15px;border-radius:10px;margin:12px 0}
+.danger{background:#c0392b}
+.green{background:#18864b}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>SHOPNOSHIKHOR</h1>
+<h1>ADMISSION CARE</h1>
+<p>স্বপ্নপূরণের প্রস্তুতি শুরু হোক এখান থেকেই</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">হোম</button>
+<button onclick="showPage('examSetup')">পরীক্ষা</button>
+<button onclick="showPage('merit');loadMerit()">মেধাতালিকা</button>
+<button onclick="showPage('special');loadSpecialTests()">Special Test</button>
+<button onclick="showPage('founder')">প্রতিষ্ঠাতা</button>
+<button onclick="showPage('premium');showPremium()">Premium Folder</button>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home">
+<div class="hero">
+<h2>অনলাইন ভর্তি প্রস্তুতি</h2>
+<p>নিজেকে যাচাই করো, প্রস্তুতিকে এগিয়ে নাও</p>
+<button onclick="showPage('examSetup')">পরীক্ষা শুরু করুন</button>
+</div>
+
+<div class="card">
+<h2>আমাদের পরীক্ষা</h2>
+<div class="stat">বাংলা</div>
+<div class="stat">English</div>
+<div class="stat">গণিত</div>
+<div class="stat">সাধারণ জ্ঞান</div>
+  <div class="stat">সাধারণ বিজ্ঞান</div>
+<p>নিজের পছন্দ অনুযায়ী ১০ থেকে ১০০ নম্বরের পরীক্ষা দিতে পারবে।</p>
+<button onclick="showPage('special');loadSpecialTests()">Special Model Test দেখুন</button>
+</div>
+
+<div class="card">
+<h2>Premium Folder</h2>
+<p>ক্লাস নোট, PDF, ভিডিও ও বিশেষ প্রস্তুতি উপকরণ পেতে প্রবেশ করো।</p>
+<button onclick="showPage('premium');showPremium()">Premium Folder-এ প্রবেশ</button>
+</div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder" class="hidden">
+<div class="card">
+<h2>প্রতিষ্ঠাতা পরিচিতি</h2>
+<h3>Muhammad Redwan Ullah Taslim</h3>
+  <div style="text-align:center;"><img
+src="https://i.imgur.com/25Fhb4Q.jpeg"style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid #2563eb;"></div>
+<p><b>Founder:</b> SHOPNOSHIKHOR ADMISSION CARE</p>
+<p><b>Education:</b> Department of Chemistry</p>
+<p><b>Institution:</b> Dhaka Central University (Dhaka College)</p>
+  <p><b>Email:</b> redwantaslim@gmail.com</p>
+<p class="small">প্রতিষ্ঠাতা সম্পর্কে আরও তথ্য পরে যুক্ত করা যাবে।</p>
+</div>
+</section>
+
+<!-- SPECIAL TEST -->
+<section id="special" class="hidden">
+<div class="card" style="background:#102c50;color:white;text-align:center">
+<h2 style="color:#ffd166">⭐ SHOPNOSHIKHOR</h2>
+<h2 style="color:white">SPECIAL MODEL TEST</h2>
+<p>আপনার প্রস্তুতির বিভাগ বেছে নিন</p>
+<div id="specialOptions">তথ্য লোড হচ্ছে...</div>
+<p id="specialMessage" class="small" style="color:#d5e5ff"></p>
+</div>
+</section>
+
+<!-- EXAM SETUP -->
+<section id="examSetup" class="hidden">
+<div class="card">
+<h2>পরীক্ষার সেটিংস</h2>
+
+<label>তোমার নাম</label>
+<input id="studentName" placeholder="সম্পূর্ণ নাম">
+
+<label>রোল নম্বর</label>
+<input id="roll" placeholder="তোমার রোল নম্বর">
+
+<label>পরীক্ষার নম্বর নির্বাচন করো</label>
+<select id="marks">
+<option value="10">১০ নম্বর</option>
+<option value="20">২০ নম্বর</option>
+<option value="30">৩০ নম্বর</option>
+<option value="40">৪০ নম্বর</option>
+<option value="50">৫০ নম্বর</option>
+<option value="60">৬০ নম্বর</option>
+<option value="70">৭০ নম্বর</option>
+<option value="80">৮০ নম্বর</option>
+<option value="100" selected>১০০ নম্বর</option>
+</select>
+
+<label>পরীক্ষার সময় (মিনিট)</label>
+<input type="number" id="duration" value="5" readonly>
+  
+<hr>
+
+<label><b>আপনি কি Negative Marking চান?</b></label>
+
+<label>
+<input type="radio" name="negativeMarking" value="yes">
+হ্যাঁ (প্রতিটি ভুল উত্তরে ০.২৫ নম্বর কাটা হবে)
+</label>
+
+<label>
+<input type="radio" name="negativeMarking" value="no" checked>
+না (কোনো নম্বর কাটা হবে না)
+</label>
+
+
+<button onclick="startExam()">পরীক্ষা শুরু করুন</button>
+<p id="setupMessage" class="small"></p>
+</div>
+</section>
+
+<!-- EXAM PAGE -->
+<section id="examPage" class="hidden">
+<div class="card">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+<h3>ভর্তি মডেল টেস্ট</h3>
+<div id="timer">সময়: 60:00</div>
+</div>
+<p id="examInfo"></p>
+<div id="questions"></div>
+<button onclick="submitExam()">পরীক্ষা জমা দিন</button>
+</div>
+</section>
+
+<!-- RESULT -->
+<section id="resultPage" class="hidden">
+<div class="card">
+<h2>তোমার পরীক্ষার ফলাফল</h2>
+<div id="resultDetails"></div>
+<div id="answerReview"></div>
+<button onclick="showPage('merit');loadMerit()">মেধাতালিকা দেখুন</button>
+<button onclick="showPage('examSetup')">আবার পরীক্ষা দিন</button>
+</div>
+</section>
+
+<!-- MERIT LIST -->
+<section id="merit" class="hidden">
+<div class="card">
+<h2>সর্বশেষ মেধাতালিকা</h2>
+<button onclick="loadMerit()">Refresh</button>
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr><th>Rank</th><th>নাম</th><th>রোল</th><th>নম্বর</th></tr>
+</thead>
+<tbody id="meritBody"></tbody>
+</table>
+</div>
+<p id="meritMessage" class="small"></p>
+</div>
+  </section>
+  
+<!-- PREMIUM FOLDER -->
+<section id="premium" class="hidden">
+
+<div class="card">
+<h2>⭐ PREMIUM FOLDER</h2>
+<p>SHOPNOSHIKHOR ADMISSION CARE</p>
+<div id="premiumWelcome" class="message">
+প্রিমিয়াম কনটেন্ট দেখতে Student Login করো।
+</div>
+</div>
+
+<!-- LOGIN AND REGISTRATION -->
+<div class="card" id="premiumLogin">
+
+<h2>Student Login</h2>
+
+<label>ফোন নম্বর</label>
+<input id="loginPhone" type="tel" placeholder="01XXXXXXXXX">
+
+<label>পাসওয়ার্ড</label>
+<input id="loginPassword" type="password" placeholder="তোমার পাসওয়ার্ড">
+
+<button onclick="loginStudent()">Login</button>
+
+<hr>
+
+<h3>নতুন Student Registration</h3>
+
+<label>তোমার নাম</label>
+<input id="regName" placeholder="সম্পূর্ণ নাম">
+
+<label>ফোন নম্বর</label>
+<input id="regPhone" type="tel" placeholder="01XXXXXXXXX">
+  
+<label>তোমার শ্রেণি নির্বাচন করো</label>
+<select id="regClass" required>
+  <option value="">শ্রেণি নির্বাচন করো</option>
+  <option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
+  <option value="৭ম শ্রেণি">৭ম শ্রেণি</option>
+  <option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
+  <option value="এসএসসি">এসএসসি</option>
+  <option value="এইচএসসি">এইচএসসি</option>
+  <option value="অ্যাডমিশন">অ্যাডমিশন</option>
+  <option value="অনার্স">অনার্স</option>
+  <option value="মাস্টার্স">মাস্টার্স</option>
+</select>
+  
+<label>পাসওয়ার্ড</label>
+<input id="regPassword" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
+
+<button class="green" onclick="registerStudent()">Register</button>
+
+<p id="authMessage" class="small"></p>
+
+<p class="small">
+পাসওয়ার্ড ভুলে গেলে Admin-এর সঙ্গে যোগাযোগ করো।
+</p>
+</div>
+
+<!-- STUDENT DASHBOARD -->
+<div class="card hidden" id="studentPanel">
+
+<h2>Student Dashboard</h2>
+<p id="studentInfo"></p>
+
+<button class="danger" onclick="logoutPremium()">Logout</button>
+
+<hr>
+
+<h3>তোমার পড়ার উপকরণ</h3>
+
+<label>বিষয় নির্বাচন</label>
+<select id="studentSubjectFilter" onchange="loadStudentContents()">
+<option value="">সব বিষয়</option>
+</select>
+
+<div id="studentContents">
+কনটেন্ট লোড হচ্ছে...
+</div>
+
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="card hidden" id="adminPanel">
+
+<h2>🔐 Admin Dashboard</h2>
+<p id="adminInfo"></p>
+
+<button class="danger" onclick="logoutPremium()">Logout</button>
+
+<hr>
+
+<div class="admin-box">
+
+<h3>নতুন বিষয় / Folder তৈরি</h3>
+
+<label>বিষয়ের নাম</label>
+<input id="newSubjectName" placeholder="যেমন: বাংলা">
+
+<button onclick="addPremiumSubject()">বিষয় যোগ করুন</button>
+
+</div>
+
+<div class="admin-box">
+
+<h3>নতুন ক্লাস নোট / PDF / ভিডিও / Exam Link যোগ</h3>
+
+<label>বিষয় নির্বাচন</label>
+<select id="contentSubject"></select>
+
+<label>কনটেন্টের শিরোনাম</label>
+<input id="contentTitle" placeholder="যেমন: বাংলা ১ম ক্লাস">
+
+<label>কনটেন্টের ধরন</label>
+<select id="contentType">
+<option value="note">Class Note</option>
+<option value="pdf">PDF</option>
+<option value="video">Video</option>
+<option value="exam">Exam Link</option>
+</select>
+
+<label>লিংক (যদি থাকে)</label>
+<input id="contentUrl" type="url" placeholder="https://example.com">
+
+<label>বিবরণ / ক্লাস নোট</label>
+<textarea id="contentDescription" placeholder="এখানে নোট বা বিবরণ লিখতে পারো"></textarea>
+
+<button onclick="addPremiumContent()">কনটেন্ট যোগ করুন</button>
+
+<p id="adminMessage" class="small"></p>
+
+</div>
+
+<div class="admin-box">
+
+<h3>আগের কনটেন্ট পরিচালনা</h3>
+
+<button onclick="loadAdminContents()">Refresh</button>
+
+<div id="adminContents">
+কনটেন্ট লোড হচ্ছে...
+</div>
+
+</div>
+
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>SHOPNOSHIKHOR ADMISSION CARE</p>
+<p>শিক্ষাই হোক স্বপ্নপূরণের হাতিয়ার</p>
+</footer>
+
+<script>
+
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://nrtdjwvxczdobtwiafxw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_VsDlJNZqqEPSmMNJrACmVg_2kGJSqPQ";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const subjects = ["বাংলা","English","গণিত","সাধারণ জ্ঞান","General Science"];
+
+let examQuestions = [];
+let student = {};
+let timerInterval = null;
+let remainingSeconds = 0;
+let finished = false;
+
+let premiumUser = null;
+let premiumProfile = null;
+let editingContentId = null;
+
+// PHONE HELPERS
+function phoneDigits(phone){
+  return phone.replace(/\D/g,"");
+}
+
+function phoneEmail(phone){
+  let p=phoneDigits(phone);
+
+  if(p.startsWith("0")){
+    p="88"+p;
+  }
+
+  return p+"@students.shopnoshikhor.com";
+}
+
+function validPhone(phone){
+  const p=phoneDigits(phone);
+
+  return /^01[3-9]\d{8}$/.test(p) ||
+         /^8801[3-9]\d{8}$/.test(p);
+}
+
+function premiumMessage(message){
+  document.getElementById("authMessage").textContent=message;
+}
+
+function adminMessage(message){
+  document.getElementById("adminMessage").textContent=message;
+}
+
+// SHOW PAGE
+function showPage(page){
+  document.querySelectorAll(".container section").forEach(s=>{
+    s.classList.add("hidden");
+  });
+
+  const target=document.getElementById(page);
+
+  if(target){
+    target.classList.remove("hidden");
+  }
+}
+
+// SHOW PREMIUM
+async function showPremium(){
+
+  const {data,error}=await db.auth.getSession();
+
+  if(error){
+    premiumMessage("Session পরীক্ষা করা যায়নি।");
+    return;
+  }
+
+  const session=data.session;
+
+  if(!session){
+    premiumUser=null;
+    premiumProfile=null;
+
+    document.getElementById("premiumLogin").classList.remove("hidden");
+    document.getElementById("studentPanel").classList.add("hidden");
+    document.getElementById("adminPanel").classList.add("hidden");
+
+    document.getElementById("premiumWelcome").textContent=
+      "প্রিমিয়াম কনটেন্ট দেখতে Student Login করো।";
+
+    return;
+  }
+
+  premiumUser=session.user;
+
+  await loadPremiumProfile();
+}
+
+// REGISTRATION
+async function registerStudent(){
+
+  const name=document.getElementById("regName").value.trim();
+  const phone=document.getElementById("regPhone").value.trim();
+ const studentClass=document.getElementById("regClass").value;trim(); 
+  const password=document.getElementById("regPassword").value;
+
+  if(name.length<2){
+    premiumMessage("সঠিক নাম লিখো।");
+    return;
+  }
+
+  if(!validPhone(phone)){
+    premiumMessage("সঠিক বাংলাদেশি মোবাইল নম্বর লিখো।");
+    return;
+  }
+
+  if(password.length<6){
+    premiumMessage("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+    return;
+  }
+
+  premiumMessage("Registration হচ্ছে...");
+
+  const {data,error}=await db.auth.signUp({
+    email:phoneEmail(phone),
+    password:password,
+    options:{
+      data:{
+        full_name:name,
+        phone:phone
+      }
+    }
+  });
+
+  if(error){
+    premiumMessage("Registration হয়নি: "+error.message);
+    return;
+  }
+
+  if(data.session){
+
+    premiumUser=data.user;
+
+    await loadPremiumProfile();
+
+    premiumMessage("Registration সফল হয়েছে।");
+
+  }else{
+
+    premiumMessage("Registration হয়েছে। এখন Login করো।");
+
+  }
+}
+
+// LOGIN
+async function loginStudent(){
+
+  const phone=document.getElementById("loginPhone").value.trim();
+  const password=document.getElementById("loginPassword").value;
+
+  if(!validPhone(phone)){
+    premiumMessage("সঠিক ফোন নম্বর লিখো।");
+    return;
+  }
+
+  if(!password){
+    premiumMessage("পাসওয়ার্ড লিখো।");
+    return;
+  }
+
+  premiumMessage("Login হচ্ছে...");
+
+  const {data,error}=await db.auth.signInWithPassword({
+    email:phoneEmail(phone),
+    password:password
+  });
+
+  if(error){
+    premiumMessage("Login হয়নি: ফোন নম্বর অথবা পাসওয়ার্ড ভুল।");
+    return;
+  }
+
+  premiumUser=data.user;
+
+  await loadPremiumProfile();
+}
+
+// PROFILE CHECK
+async function loadPremiumProfile(){
+
+  if(!premiumUser) return;
+
+  const {data,error}=await db
+    .from("profiles")
+    .select("id,full_name,phone,role")
+    .eq("id",premiumUser.id)
+    .single();
+
+  if(error || !data){
+
+    document.getElementById("premiumWelcome").textContent=
+      "প্রোফাইল পাওয়া যায়নি। Admin-এর সঙ্গে যোগাযোগ করো।";
+
+    console.error(error);
+
+    return;
+  }
+
+  premiumProfile=data;
+
+  document.getElementById("premiumLogin").classList.add("hidden");
+
+  document.getElementById("premiumWelcome").textContent=
+    "স্বাগতম, "+(data.full_name || "Student");
+
+  if(data.role==="admin"){
+
+    document.getElementById("adminPanel").classList.remove("hidden");
+    document.getElementById("studentPanel").classList.add("hidden");
+
+    document.getElementById("adminInfo").textContent=
+      "Admin: "+(data.full_name || data.phone);
+
+    await loadPremiumSubjects();
+    await loadAdminContents();
+
+  }else{
+
+    document.getElementById("studentPanel").classList.remove("hidden");
+    document.getElementById("adminPanel").classList.add("hidden");
+
+    document.getElementById("studentInfo").textContent=
+      "স্বাগতম, "+(data.full_name || "Student");
+
+    await loadPremiumSubjects();
+    await loadStudentContents();
+
+  }
+}
+
+// LOAD SUBJECTS
+async function loadPremiumSubjects(){
+
+  const {data,error}=await db
+    .from("premium_subjects")
+    .select("id,subject_name")
+    .order("subject_name");
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  const studentSelect=document.getElementById("studentSubjectFilter");
+  const adminSelect=document.getElementById("contentSubject");
+
+  studentSelect.innerHTML='<option value="">সব বিষয়</option>';
+  adminSelect.innerHTML="";
+
+  (data || []).forEach(item=>{
+
+    const option1=document.createElement("option");
+    option1.value=item.subject_name;
+    option1.textContent=item.subject_name;
+    studentSelect.appendChild(option1);
+
+    const option2=document.createElement("option");
+    option2.value=item.subject_name;
+    option2.textContent=item.subject_name;
+    adminSelect.appendChild(option2);
+
+  });
+
+}
+
+// ADD SUBJECT
+async function addPremiumSubject(){
+
+  if(!premiumProfile || premiumProfile.role!=="admin"){
+    adminMessage("Admin অনুমতি প্রয়োজন।");
+    return;
+  }
+
+  const name=document.getElementById("newSubjectName").value.trim();
+
+  if(!name){
+    adminMessage("বিষয়ের নাম লিখো।");
+    return;
+  }
+
+  const {error}=await db
+    .from("premium_subjects")
+    .insert({subject_name:name});
+
+  if(error){
+    adminMessage("বিষয় যোগ হয়নি: "+error.message);
+    return;
+  }
+
+  document.getElementById("newSubjectName").value="";
+
+  adminMessage("বিষয় সফলভাবে যোগ হয়েছে।");
+
+  await loadPremiumSubjects();
+
+}
+
+// ADD CONTENT
+async function addPremiumContent(){
+
+  if(!premiumProfile || premiumProfile.role!=="admin"){
+    adminMessage("Admin অনুমতি প্রয়োজন।");
+    return;
+  }
+
+  const subject=document.getElementById("contentSubject").value;
+  const title=document.getElementById("contentTitle").value.trim();
+  const type=document.getElementById("contentType").value;
+  const url=document.getElementById("contentUrl").value.trim();
+  const description=document.getElementById("contentDescription").value.trim();
+
+  if(!subject || !title){
+    adminMessage("বিষয় ও শিরোনাম লিখো।");
+    return;
+  }
+
+  const payload={
+    subject:subject,
+    title:title,
+    content_type:type,
+    content_url:url || null,
+    description:description || null
+  };
+
+  let result;
+
+  if(editingContentId){
+
+    result=await db
+      .from("premium_contents")
+      .update(payload)
+      .eq("id",editingContentId);
+
+  }else{
+
+    result=await db
+      .from("premium_contents")
+      .insert(payload);
+
+  }
+
+  if(result.error){
+    adminMessage("কনটেন্ট সংরক্ষণ হয়নি: "+result.error.message);
+    return;
+  }
+
+  editingContentId=null;
+
+  document.getElementById("contentTitle").value="";
+  document.getElementById("contentUrl").value="";
+  document.getElementById("contentDescription").value="";
+
+  adminMessage("কনটেন্ট সফলভাবে সংরক্ষিত হয়েছে।");
+
+  await loadAdminContents();
+
+}
+
+// LOAD STUDENT CONTENTS
+async function loadStudentContents(){
+
+  const box=document.getElementById("studentContents");
+
+  box.textContent="কনটেন্ট লোড হচ্ছে...";
+
+  const filter=document.getElementById("studentSubjectFilter").value;
+
+  let query=db
+    .from("premium_contents")
+    .select("id,subject,title,content_type,content_url,description,created_at")
+    .order("created_at",{ascending:false});
+
+  if(filter){
+    query=query.eq("subject",filter);
+  }
+
+  const {data,error}=await query;
+
+  if(error){
+    box.textContent="কনটেন্ট লোড হয়নি: "+error.message;
+    return;
+  }
+
+  if(!data || data.length===0){
+    box.textContent="এখনো কোনো কনটেন্ট যুক্ত করা হয়নি।";
+    return;
+  }
+
+  box.innerHTML="";
+
+  data.forEach(item=>{
+
+    const card=document.createElement("div");
+    card.className="premium-content";
+
+    const heading=document.createElement("h3");
+    heading.textContent=item.title;
+
+    const subject=document.createElement("p");
+    subject.textContent="বিষয়: "+item.subject;
+
+    const type=document.createElement("p");
+    const types={
+      note:"Class Note",
+      pdf:"PDF",
+      video:"Video",
+      exam:"Exam Link"
+    };
+    type.textContent="ধরন: "+(types[item.content_type] || item.content_type);
+
+    const description=document.createElement("p");
+    description.textContent=item.description || "";
+
+    card.appendChild(heading);
+    card.appendChild(subject);
+    card.appendChild(type);
+    card.appendChild(description);
+
+    if(item.content_url){
+
+      const link=document.createElement("a");
+      link.href=item.content_url;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent="কনটেন্ট খুলুন";
+
+      card.appendChild(link);
+
+    }
+
+    box.appendChild(card);
+
+  });
+
+}
+
+// LOAD ADMIN CONTENTS
+async function loadAdminContents(){
+
+  if(!premiumProfile || premiumProfile.role!=="admin") return;
+
+  const box=document.getElementById("adminContents");
+
+  box.textContent="কনটেন্ট লোড হচ্ছে...";
+
+  const {data,error}=await db
+    .from("premium_contents")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    box.textContent="লোড হয়নি: "+error.message;
+    return;
+  }
+
+  if(!data || data.length===0){
+    box.textContent="কোনো কনটেন্ট নেই।";
+    return;
+  }
+
+  box.innerHTML="";
+
+  data.forEach(item=>{
+
+    const card=document.createElement("div");
+    card.className="premium-content";
+
+    const title=document.createElement("h3");
+    title.textContent=item.title;
+
+    const subject=document.createElement("p");
+    subject.textContent="বিষয়: "+item.subject;
+
+    const description=document.createElement("p");
+    description.textContent=item.description || "";
+
+    const edit=document.createElement("button");
+    edit.textContent="Edit";
+
+    edit.onclick=()=>{
+
+      editingContentId=item.id;
+
+      document.getElementById("contentSubject").value=item.subject;
+      document.getElementById("contentTitle").value=item.title;
+      document.getElementById("contentType").value=item.content_type;
+      document.getElementById("contentUrl").value=item.content_url || "";
+      document.getElementById("contentDescription").value=item.description || "";
+
+      document.getElementById("adminMessage").textContent=
+        "এখন তথ্য পরিবর্তন করে কনটেন্ট সংরক্ষণ করো।";
+
+      window.scrollTo({top:0,behavior:"smooth"});
+
+    };
+
+    const del=document.createElement("button");
+    del.textContent="Delete";
+    del.className="danger";
+
+    del.onclick=async()=>{
+
+      if(!confirm("এই কনটেন্টটি ডিলিট করতে চাও?")) return;
+
+      const {error}=await db
+        .from("premium_contents")
+        .delete()
+        .eq("id",item.id);
+
+      if(error){
+        adminMessage("ডিলিট হয়নি: "+error.message);
+        return;
+      }
+
+      adminMessage("কনটেন্ট ডিলিট হয়েছে।");
+
+      await loadAdminContents();
+
+    };
+
+    card.appendChild(title);
+    card.appendChild(subject);
+    card.appendChild(description);
+    card.appendChild(edit);
+    card.appendChild(del);
+
+    box.appendChild(card);
+
+  });
+
+}
+
+// LOGOUT
+async function logoutPremium(){
+
+  await db.auth.signOut();
+
+  premiumUser=null;
+  premiumProfile=null;
+  editingContentId=null;
+
+  document.getElementById("premiumLogin").classList.remove("hidden");
+  document.getElementById("studentPanel").classList.add("hidden");
+  document.getElementById("adminPanel").classList.add("hidden");
+
+  document.getElementById("premiumWelcome").textContent=
+    "তুমি Logout করেছ। আবার Login করো।";
+
+}
+
+// AUTH SESSION CHANGE
+db.auth.onAuthStateChange((event,session)=>{
+
+  if(event==="SIGNED_OUT"){
+
+    premiumUser=null;
+    premiumProfile=null;
+
+  }
+
+});
+
+// পরবর্তী ভাগে মূল Exam ও Merit List-এর JavaScript থাকবে।
+  
+// ======================================
+// EXAM AND SPECIAL TEST FUNCTIONS
+// ======================================
+
+function distributeMarks(total){
+
+  const weights = {
+    "বাংলা": 225,
+    "English": 225,
+    "গণিত": 225,
+    "সাধারণ জ্ঞান": 225,
+    "General Science": 100
+  };
+
+  const totalWeight = 1000;
+
+  let result = subjects.map(subject => {
+    const exact = total * weights[subject] / totalWeight;
+
+    return {
+      subject,
+      count: Math.floor(exact),
+      remainder: exact - Math.floor(exact)
+    };
+  });
+
+  let assigned = result.reduce(
+    (sum,item) => sum + item.count, 0
+  );
+
+  result.sort((a,b) => b.remainder - a.remainder);
+
+  for(let i=0; i<total-assigned; i++){
+    result[i].count++;
+  }
+
+  return result.map(({subject,count}) => ({
+    subject,
+    count
+  }));
+
+}
+
+function shuffle(array){
+  const a=[...array];
+
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+
+  return a;
+}
+
+// SPECIAL MODEL TEST
+async function loadSpecialTests(){
+
+  const box=document.getElementById("specialOptions");
+  const msg=document.getElementById("specialMessage");
+
+  box.textContent="তথ্য লোড হচ্ছে...";
+  msg.textContent="";
+
+  const {data,error}=await db
+    .from("special_model_test")
+    .select("id,title,description,status")
+    .order("id");
+
+  if(error){
+    box.textContent="";
+    msg.textContent="Special Test লোড হয়নি: "+error.message;
+    console.error(error);
+    return;
+  }
+
+  if(!data || data.length===0){
+    box.textContent="এখনো কোনো Special Test যুক্ত করা হয়নি।";
+    return;
+  }
+
+  box.innerHTML="";
+
+  data.forEach(item=>{
+
+    const card=document.createElement("div");
+    card.className="special-card";
+
+    const title=document.createElement("h3");
+    title.textContent=item.title;
+
+    const description=document.createElement("p");
+    description.textContent=item.description || "";
+
+    const button=document.createElement("button");
+    button.textContent=
+      item.status==="coming_soon"?"Coming Soon":"বিস্তারিত দেখুন";
+
+    button.onclick=()=>{
+      alert(item.description || "কোনো বিবরণ নেই।");
+    };
+
+    card.appendChild(title);
+    card.appendChild(description);
+    card.appendChild(button);
+
+    box.appendChild(card);
+
+  });
+
+}
+
+// START EXAM
+async function startExam(){
+
+  const name=document.getElementById("studentName").value.trim();
+  const roll=document.getElementById("roll").value.trim();
+  const marks=Number(document.getElementById("marks").value);
+  const minutes = Number(marks) / 2;
+document.getElementById("duration").value = minutes;
+  const negativeMarking =
+document.querySelector('input[name="negativeMarking"]:checked').value === "yes";
+  const msg=document.getElementById("setupMessage");
+
+  if(name.length<2 || !roll){
+    msg.textContent="নাম ও রোল নম্বর লিখো।";
+    return;
+  }
+
+  msg.textContent="প্রশ্ন লোড হচ্ছে, একটু অপেক্ষা করো...";
+
+  student={name,roll,marks,negativeMarking};
+
+  let collected=[];
+
+  try{
+
+    const distribution=distributeMarks(marks);
+
+    for(const item of distribution){
+
+      if(item.count===0) continue;
+
+      const {data,error}=await db.rpc("get_random_questions",{
+        p_subject:item.subject,
+        p_limit:item.count
+      });
+
+      if(error) throw error;
+
+      if(!data || data.length<item.count){
+        throw new Error(item.subject+" বিষয়ে পর্যাপ্ত প্রশ্ন নেই।");
+      }
+
+      collected.push(...data);
+
+    }
+
+    examQuestions=shuffle(collected);
+
+    finished=false;
+    remainingSeconds=minutes*60;
+
+    renderQuestions();
+
+    document.getElementById("examInfo").textContent=
+      name+" | রোল: "+roll+" | মোট নম্বর: "+marks;
+
+    showPage("examPage");
+    startTimer();
+
+  }catch(error){
+
+    msg.textContent="প্রশ্ন লোড করা যায়নি: "+error.message;
+
+  }
+
+}
+ // AUTO EXAM DURATION
+document.getElementById("marks").addEventListener("change", function(){
+
+  const marks = Number(this.value);
+
+  const minutes = marks / 2;
+
+  document.getElementById("duration").value = minutes;
+
+});
+
+// RENDER QUESTIONS
+function renderQuestions(){
+
+  const area=document.getElementById("questions");
+  area.innerHTML="";
+
+  examQuestions.forEach((q,i)=>{
+
+    const div=document.createElement("div");
+    div.className="question";
+
+    const heading=document.createElement("h3");
+    heading.textContent=(i+1)+". ["+q.subject+"] "+q.question;
+
+    div.appendChild(heading);
+
+    (q.options || []).forEach((option,j)=>{
+
+      const label=document.createElement("label");
+      label.className="option";
+
+      const radio=document.createElement("input");
+      radio.type="radio";
+      radio.name="answer_"+i;
+      radio.value=j;
+
+      label.appendChild(radio);
+      label.appendChild(document.createTextNode(option));
+
+      div.appendChild(label);
+
+    });
+
+    area.appendChild(div);
+
+  });
+
+}
+
+// TIMER
+function startTimer(){
+
+  clearInterval(timerInterval);
+
+  updateTimer();
+
+  timerInterval=setInterval(()=>{
+
+    remainingSeconds--;
+    updateTimer();
+
+    if(remainingSeconds<=0){
+      submitExam();
+    }
+
+  },1000);
+
+}
+
+function updateTimer(){
+
+  const m=Math.floor(remainingSeconds/60);
+  const s=remainingSeconds%60;
+
+  document.getElementById("timer").textContent=
+    "সময়: "+String(m).padStart(2,"0")+":"+
+    String(s).padStart(2,"0");
+
+}
+
+// SUBMIT EXAM
+async function submitExam(){
+
+  if(finished) return;
+
+  finished=true;
+  clearInterval(timerInterval);
+
+  let score=0;
+  let answered=0;
+  let correct=0;
+  let wrong=0;
+  let unanswered=0;
+  let reviewHTML = "";
+
+examQuestions.forEach((q,i)=>{
+
+  const selected=document.querySelector(
+    'input[name="answer_'+i+'"]:checked'
+  );
+
+  const correctIndex = Number(q.correct_answer);
+
+  const correctText = q.options[correctIndex];
+
+  reviewHTML += `
+    <div style="
+      border:1px solid #ddd;
+      padding:12px;
+      margin:12px 0;
+      border-radius:8px;
+    ">
+
+      <h4>প্রশ্ন ${i+1}: ${q.question}</h4>
+
+      ${
+        selected
+        ? Number(selected.value) === correctIndex
+          ? `<p style="color:green;font-weight:bold;">✓ তোমার উত্তর: ${q.options[Number(selected.value)]}</p>`
+          : `<p style="color:red;font-weight:bold;">✗ তোমার উত্তর: ${q.options[Number(selected.value)]}</p>`
+        : `<p style="color:orange;">উত্তর দাওনি</p>`
+      }
+
+      <p style="color:green;font-weight:bold;">
+        সঠিক উত্তর: ${correctText}
+      </p>
+
+    </div>
+  `;
+
+  if(selected){
+
+    answered++;
+
+    if(Number(selected.value) === correctIndex){
+      correct++;
+    }else{
+      wrong++;
+    }
+
+  }else{
+    unanswered++;
+  }
+
+});
+
+document.getElementById("answerReview").innerHTML = reviewHTML;
+
+  const deduction = student.negativeMarking
+    ? wrong * 0.25
+    : 0;
+
+  score = correct - deduction;
+
+  document.getElementById("resultDetails").textContent=
+    student.name+" | রোল: "+student.roll+
+    " | প্রাপ্ত নম্বর: "+score.toFixed(2)+"/"+examQuestions.length+
+    " | সঠিক উত্তর: "+correct+
+    " | ভুল উত্তর: "+wrong+
+    " | উত্তর দাওনি: "+unanswered+
+    " | কাটা নম্বর: "+deduction.toFixed(2);
+
+  showPage("resultPage");
+
+  const {error}=await db.from("exam_results").insert({
+
+    student_name:student.name,
+    roll_number:student.roll,
+    score:score,
+    total_questions:examQuestions.length,
+    exam_name:"Admission Model Test - "+student.marks+" Marks"
+
+  });
+
+  if(error){
+
+    document.getElementById("resultDetails").textContent+=
+      " | সতর্কতা: ফলাফল অনলাইনে সংরক্ষণ হয়নি। "+error.message;
+
+  }
+
+}
+
+// MERIT LIST
+async function loadMerit(){
+
+  const body=document.getElementById("meritBody");
+  const msg=document.getElementById("meritMessage");
+
+  body.innerHTML="";
+  msg.textContent="মেধাতালিকা লোড হচ্ছে...";
+
+  const {data,error}=await db
+    .from("exam_results")
+    .select("student_name,roll_number,score,total_questions,created_at")
+    .order("score",{ascending:false})
+    .order("created_at",{ascending:true})
+    .limit(100);
+
+  if(error){
+
+    msg.textContent="মেধাতালিকা লোড হয়নি: "+error.message;
+    return;
+
+  }
+
+  if(!data || data.length===0){
+
+    msg.textContent="এখনো কোনো ফলাফল পাওয়া যায়নি।";
+    return;
+
+  }
+
+  data.forEach((item,i)=>{
+
+    const tr=document.createElement("tr");
+
+    [
+      i+1,
+      item.student_name,
+      item.roll_number,
+      item.score+"/"+item.total_questions
+
+    ].forEach(value=>{
+
+      const td=document.createElement("td");
+      td.textContent=value;
+      tr.appendChild(td);
+
+    });
+
+    body.appendChild(tr);
+
+  });
+
+  msg.textContent="সর্বশেষ ১০০টি ফলাফল দেখানো হচ্ছে।";
+
+}
+
+// INITIAL PAGE
+showPage("home");
+
+// CHECK EXISTING LOGIN SESSION
+showPremium();
+
+</script>
+  <!-- ===== UNIQUE MODEL TEST FINAL PART 1 ===== -->
+
+<style>
+#umtFolder{
+ display:inline-flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ width:145px;
+ min-height:110px;
+ margin:8px;
+ padding:15px;
+ background:#172554;
+ color:white;
+ border-radius:14px;
+ text-align:center;
+ cursor:pointer;
+ font-weight:bold;
+}
+#umtFolder .umtIcon{font-size:32px;margin-bottom:8px}
+
+#umtApp{
+ display:none;
+ padding:15px;
+ max-width:850px;
+ margin:15px auto;
+ background:#fff;
+ color:#222;
+ border-radius:12px;
+ box-shadow:0 2px 12px #0002;
+}
+#umtApp *{box-sizing:border-box}
+
+.umtBox{
+ background:#f5f7fb;
+ padding:14px;
+ margin:12px 0;
+ border-radius:10px;
+}
+.umtInput,.umtSelect,.umtText{
+ width:100%;
+ padding:11px;
+ margin:6px 0;
+ border:1px solid #ccc;
+ border-radius:7px;
+ font-size:15px;
+}
+.umtText{min-height:75px}
+
+.umtBtn{
+ border:0;
+ padding:11px 16px;
+ margin:5px 3px;
+ border-radius:7px;
+ background:#1d4ed8;
+ color:white;
+ cursor:pointer;
+ font-weight:bold;
+}
+.umtGreen{background:#15803d}
+.umtRed{background:#dc2626}
+.umtGray{background:#555}
+
+.umtHide{display:none!important}
+
+.umtQuestion,.umtResult{
+ background:#f1f5f9;
+ padding:13px;
+ margin:12px 0;
+ border-radius:9px;
+}
+.umtOption{
+ display:block;
+ padding:10px;
+ margin:6px 0;
+ background:white;
+ border:1px solid #ddd;
+ border-radius:7px;
+}
+.umtOption input{margin-right:8px}
+
+#umtMessage{
+ font-weight:bold;
+ margin:10px 0;
+ color:#b91c1c;
+}
+.umtPanelBtn{
+ flex:1;
+ min-width:130px;
+ padding:22px 10px;
+ font-size:16px;
+}
+</style>
+
+<!-- FOLDER BUTTON -->
+<!-- এটি অন্য Folder-গুলোর একই parent-এর মধ্যে রাখবে -->
+
+<div id="umtFolder" onclick="umtOpen()">
+ <div class="umtIcon">📝</div>
+ <div>Unique Model Test</div>
+</div>
+
+<!-- MAIN APPLICATION -->
+
+<div id="umtApp">
+
+ <button class="umtBtn umtGray" onclick="umtClose()">
+  ← ফিরে যাও
+ </button>
+
+ <h2>📝 Unique Model Test</h2>
+
+ <div id="umtMessage"></div>
+
+ <!-- PANEL SELECTION -->
+
+ <div id="umtLogin" class="umtBox">
+
+  <h3 style="text-align:center">
+   Select Your Panel
+  </h3>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+
+   <button class="umtBtn umtPanelBtn"
+    onclick="umtOpenAdmin()">
+    🛡️<br><br>
+    Admin Panel
+   </button>
+
+   <button class="umtBtn umtGreen umtPanelBtn"
+    onclick="umtOpenStudent()">
+    🎓<br><br>
+    Student Panel
+   </button>
+
+  </div>
+ </div>
+
+ <!-- ADMIN LOGIN -->
+
+ <div id="umtAdminLogin" class="umtBox umtHide">
+
+  <h3>Admin Login</h3>
+
+  <input id="umtPhone" class="umtInput"
+   placeholder="Admin Mobile Number">
+
+  <input id="umtPassword" class="umtInput"
+   type="password" placeholder="Password">
+
+  <button class="umtBtn" onclick="umtAdminLogin()">
+   Login
+  </button>
+
+  <button class="umtBtn umtGray"
+   onclick="umtShow('umtLogin')">
+   ফিরে যান
+  </button>
+
+ </div>
+
+ <!-- ADMIN DASHBOARD -->
+
+ <div id="umtAdmin" class="umtHide">
+
+  <h3>🛡️ Admin Dashboard</h3>
+
+  <div class="umtBox">
+
+   <h3>নতুন পরীক্ষা তৈরি</h3>
+
+   <input id="umtTitle" class="umtInput"
+    placeholder="পরীক্ষার নাম">
+
+   <input id="umtDuration" class="umtInput"
+    type="number" value="30"
+    placeholder="সময় (মিনিট)">
+
+   <input id="umtPositive" class="umtInput"
+    type="number" step="0.01" value="1"
+    placeholder="সঠিক উত্তরের নম্বর">
+
+   <input id="umtNegative" class="umtInput"
+    type="number" step="0.01" value="0.25"
+    placeholder="ভুল উত্তরের নম্বর কাটবে">
+
+   <hr>
+
+   <h3>প্রশ্ন যোগ করুন</h3>
+
+   <textarea id="umtQuestion" class="umtText"
+    placeholder="প্রশ্ন লিখুন"></textarea>
+
+   <input id="umtOpt0" class="umtInput"
+    placeholder="Option 1">
+
+   <input id="umtOpt1" class="umtInput"
+    placeholder="Option 2">
+
+   <input id="umtOpt2" class="umtInput"
+    placeholder="Option 3">
+
+   <input id="umtOpt3" class="umtInput"
+    placeholder="Option 4">
+
+   <select id="umtCorrect" class="umtSelect">
+    <option value="0">সঠিক উত্তর: Option 1</option>
+    <option value="1">সঠিক উত্তর: Option 2</option>
+    <option value="2">সঠিক উত্তর: Option 3</option>
+    <option value="3">সঠিক উত্তর: Option 4</option>
+   </select>
+
+   <textarea id="umtExplanation" class="umtText"
+    placeholder="উত্তরের ব্যাখ্যা লিখুন"></textarea>
+
+   <button class="umtBtn" onclick="umtAddQuestion()">
+    + প্রশ্ন যোগ করুন
+   </button>
+
+   <div id="umtQuestionList"></div>
+
+   <button class="umtBtn umtGreen"
+    onclick="umtPublish()">
+    পরীক্ষা Publish করুন
+   </button>
+
+  </div>
+
+  <div class="umtBox">
+   <h3>প্রকাশিত ও সংরক্ষিত পরীক্ষা</h3>
+   <div id="umtAdminExamList"></div>
+  </div>
+
+  <button class="umtBtn umtRed" onclick="umtLogout()">
+   Logout
+  </button>
+
+ </div>
+
+ <!-- STUDENT DASHBOARD -->
+
+ <div id="umtStudent" class="umtHide">
+
+  <h3>🎓 Student Dashboard</h3>
+
+  <div class="umtBox">
+   <h3>প্রকাশিত পরীক্ষাসমূহ</h3>
+   <div id="umtStudentExamList"></div>
+  </div>
+
+  <button class="umtBtn umtRed" onclick="umtLogout()">
+   Logout
+  </button>
+
+ </div>
+
+ <!-- EXAM PAGE -->
+
+ <div id="umtExam" class="umtHide">
+
+  <h3 id="umtExamTitle"></h3>
+
+  <div class="umtBox">
+   <b id="umtTimer">সময় বাকি: 00:00</b>
+  </div>
+
+  <div id="umtExamQuestions"></div>
+
+  <button class="umtBtn umtGreen"
+   onclick="umtSubmit()">
+   পরীক্ষা জমা দিন
+  </button>
+
+ </div>
+
+ <!-- RESULT PAGE -->
+
+ <div id="umtResult" class="umtHide">
+
+  <h3>📊 পরীক্ষার ফলাফল</h3>
+
+  <div id="umtScore"></div>
+
+  <div id="umtResultDetails"></div>
+
+  <button class="umtBtn"
+   onclick="umtBackToExams()">
+   পরীক্ষার তালিকায় ফিরে যান
+  </button>
+
+ </div>
+
+</div>
+
+<!-- ===== END PART 1 ===== --><script>
+(function(){
+
+let questions=[];
+let currentExam=null;
+let currentAttempt=null;
+let timer=null;
+let seconds=0;
+
+const el=id=>document.getElementById(id);
+
+function message(t){
+ el("umtMessage").textContent=t;
+}
+
+function escapeHTML(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+window.umtShow=function(id){
+ ["umtLogin","umtAdminLogin","umtAdmin",
+ "umtStudent","umtExam","umtResult"]
+ .forEach(x=>el(x).classList.add("umtHide"));
+
+ el(id).classList.remove("umtHide");
+};
+
+window.umtOpen=function(){
+ el("umtApp").style.display="block";
+ el("umtFolder").style.display="none";
+ umtShow("umtLogin");
+};
+
+window.umtClose=function(){
+ clearInterval(timer);
+ el("umtApp").style.display="none";
+ el("umtFolder").style.display="inline-flex";
+};
+
+window.umtOpenAdmin=function(){
+ umtShow("umtAdminLogin");
+};
+
+window.umtOpenStudent=async function(){
+ try{
+  const {data:{session}}=await db.auth.getSession();
+
+  if(!session){
+   message("আগে ওয়েবসাইটের Premium Folder এ Student Login/registration করুন");
+   return;
+  }
+
+  await loadExams();
+
+ }catch(e){message(e.message);}
+};
+
+window.umtAdminLogin=async function(){
+ try{
+  const phone=el("umtPhone").value.replace(/\D/g,"");
+  const password=el("umtPassword").value;
+
+  if(!phone||!password)
+   return message("নম্বর ও Password দিন");
+
+  const email="88"+phone+"@students.shopnoshikhor.com";
+
+  const {error}=await db.auth.signInWithPassword({
+   email,password
+  });
+
+  if(error) throw error;
+
+  const {data:{user}}=await db.auth.getUser();
+
+  const {data:profile,error:pe}=await db
+   .from("profiles").select("role")
+   .eq("id",user.id).single();
+
+  if(pe||profile.role!=="admin"){
+   await db.auth.signOut();
+   throw new Error("Admin অনুমতি নেই");
+  }
+
+  umtShow("umtAdmin");
+  await loadAdminList();
+  message("Admin Login সফল");
+
+ }catch(e){message(e.message);}
+};
+
+window.umtLogout=async function(){
+ clearInterval(timer);
+ await db.auth.signOut();
+ umtShow("umtLogin");
+ message("Logout হয়েছে");
+};
+
+window.umtAddQuestion=function(){
+ const q=el("umtQuestion").value.trim();
+ const options=[0,1,2,3].map(i=>el("umtOpt"+i).value.trim());
+
+ if(!q||options.some(x=>!x))
+  return message("প্রশ্ন ও চারটি Option পূরণ করুন");
+
+ questions.push({
+  question:q,
+  options,
+  correct:Number(el("umtCorrect").value),
+  explanation:el("umtExplanation").value.trim()
+ });
+
+ el("umtQuestion").value="";
+ [0,1,2,3].forEach(i=>el("umtOpt"+i).value="");
+ el("umtExplanation").value="";
+
+ renderQuestions();
+ message("প্রশ্ন যোগ হয়েছে");
+};
+
+function renderQuestions(){
+ el("umtQuestionList").innerHTML=
+ "<b>মোট প্রশ্ন: "+questions.length+"</b>"+
+ questions.map((q,i)=>`
+ <div class="umtResult">
+ ${i+1}. ${escapeHTML(q.question)}
+ <button class="umtBtn umtRed"
+ onclick="umtRemoveQuestion(${i})">বাদ দিন</button>
+ </div>`).join("");
+}
+
+window.umtRemoveQuestion=function(i){
+ questions.splice(i,1);
+ renderQuestions();
+};
+
+window.umtPublish=async function(){
+ let exam=null;
+
+ try{
+  const title=el("umtTitle").value.trim();
+  const duration=Number(el("umtDuration").value);
+  const positive=Number(el("umtPositive").value);
+  const negative=Number(el("umtNegative").value);
+
+  if(!title||!questions.length)
+   return message("পরীক্ষার নাম ও প্রশ্ন যোগ করুন");
+
+  if(!Number.isInteger(duration)||duration<1||
+     !Number.isFinite(positive)||positive<0||
+     !Number.isFinite(negative)||negative<0)
+   return message("সময় ও নম্বর সঠিকভাবে দিন");
+
+  message("Publish হচ্ছে...");
+
+  const {data,error}=await db.from("unique_exams")
+   .insert({
+    title,duration,
+    positive_mark:positive,
+    negative_mark:negative,
+    published:false
+   }).select().single();
+
+  if(error) throw error;
+  exam=data;
+
+  for(let i=0;i<questions.length;i++){
+   const q=questions[i];
+
+   const {data:question,error:qe}=await db
+    .from("unique_exam_questions")
+    .insert({
+     exam_id:exam.id,
+     question:q.question,
+     options:q.options,
+     sort_order:i
+    }).select().single();
+
+   if(qe) throw qe;
+
+   const {error:ae}=await db
+    .from("unique_exam_answers")
+    .insert({
+     question_id:question.id,
+     correct_answer:q.correct,
+     explanation:q.explanation
+    });
+
+   if(ae) throw ae;
+  }
+
+  const {error:pe}=await db.from("unique_exams")
+   .update({published:true}).eq("id",exam.id);
+
+  if(pe) throw pe;
+
+  questions=[];
+  renderQuestions();
+  el("umtTitle").value="";
+
+  message("পরীক্ষা সফলভাবে Publish হয়েছে");
+  await loadAdminList();
+
+ }catch(e){
+  if(exam){
+   await db.from("unique_exams").delete().eq("id",exam.id);
+  }
+  message("সমস্যা: "+e.message);
+ }
+};
+
+async function loadAdminList(){
+ const {data,error}=await db.from("unique_exams")
+  .select("*").order("id",{ascending:false});
+
+ if(error) return message(error.message);
+
+ el("umtAdminExamList").innerHTML=(data||[]).map(x=>`
+ <div class="umtResult">
+ <b>${escapeHTML(x.title)}</b>
+ <br> ${x.published?"প্রকাশিত":"প্রকাশিত নয়"}
+ <button class="umtBtn umtRed"
+ onclick="umtDeleteExam(${x.id})">Delete</button>
+ </div>`).join("")||"কোনো পরীক্ষা নেই";
+}
+
+window.umtDeleteExam=async function(id){
+ if(!confirm("পরীক্ষাটি মুছে ফেলবেন?"))return;
+
+ const {error}=await db.from("unique_exams")
+  .delete().eq("id",id);
+
+ if(error)message(error.message);
+ else{
+  message("পরীক্ষা মুছে ফেলা হয়েছে");
+  await loadAdminList();
+ }
+};
+
+async function loadExams(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){umtShow("umtLogin");return;}
+
+ const {data:profile,error:pe}=await db
+  .from("profiles").select("role")
+  .eq("id",user.id).single();
+
+ if(pe) throw pe;
+
+ if(profile.role==="admin"){
+  umtShow("umtAdmin");
+  await loadAdminList();
+  return;
+ }
+
+ umtShow("umtStudent");
+
+ const {data,error}=await db.from("unique_exams")
+  .select("id,title,duration")
+  .eq("published",true)
+  .order("id",{ascending:false});
+
+ if(error) return message(error.message);
+
+ el("umtStudentExamList").innerHTML=(data||[]).map(x=>`
+ <div class="umtResult">
+ <b>${escapeHTML(x.title)}</b>
+ <br>সময়: ${x.duration} মিনিট
+ <button class="umtBtn"
+ onclick="umtStartExam(${x.id})">পরীক্ষা দিন</button>
+ </div>`).join("")||"কোনো পরীক্ষা প্রকাশিত হয়নি";
+}
+
+window.umtStartExam=async function(id){
+ try{
+  const {data,error}=await db.rpc("start_unique_exam",{
+   p_exam_id:id
+  });
+
+  if(error) throw error;
+
+  currentExam=data;
+  currentAttempt=data.attempt_id;
+
+  umtShow("umtExam");
+  el("umtExamTitle").textContent=data.title;
+
+  el("umtExamQuestions").innerHTML=data.questions.map((q,i)=>`
+  <div class="umtQuestion">
+   <b>${i+1}. ${escapeHTML(q.question)}</b>
+   ${q.options.map((o,j)=>`
+    <label class="umtOption">
+     <input type="radio" name="umtq${q.id}" value="${j}">
+     ${escapeHTML(o)}
+    </label>`).join("")}
+  </div>`).join("");
+
+  seconds=data.duration*60;
+  clearInterval(timer);
+  updateTimer();
+
+  timer=setInterval(()=>{
+   seconds--;
+   updateTimer();
+
+   if(seconds<=0){
+    clearInterval(timer);
+    umtSubmit();
+   }
+  },1000);
+
+ }catch(e){message("পরীক্ষা শুরু হয়নি: "+e.message);}
+};
+
+function updateTimer(){
+ el("umtTimer").textContent=
+ "সময় বাকি: "+Math.floor(seconds/60)+":"+
+ String(seconds%60).padStart(2,"0");
+}
+
+window.umtSubmit=async function(){
+ if(!currentExam||!currentAttempt)return;
+
+ clearInterval(timer);
+
+ const button=el("umtExam").querySelector("button");
+ button.disabled=true;
+
+ const answers=currentExam.questions.map(q=>{
+  const selected=document.querySelector(
+   `input[name="umtq${q.id}"]:checked`
+  );
+
+  return {
+   question_id:q.id,
+   selected_answer:selected?Number(selected.value):null
+  };
+ });
+
+ try{
+  const {data,error}=await db.rpc("submit_unique_exam",{
+   p_attempt_id:currentAttempt,
+   p_answers:answers
+  });
+
+  if(error)throw error;
+
+  showResult(data);
+
+ }catch(e){
+  message("জমা দেওয়া যায়নি: "+e.message);
+  button.disabled=false;
+ }
+};
+
+function showResult(r){
+ umtShow("umtResult");
+
+ el("umtScore").innerHTML=`
+ <div class="umtResult">
+ <h3>প্রাপ্ত নম্বর: ${r.score}</h3>
+ মোট প্রশ্ন: ${r.total_questions}<br>
+ সঠিক: ${r.correct_count}<br>
+ ভুল: ${r.wrong_count}<br>
+ উত্তর দাওনি: ${r.blank_count}
+ </div>`;
+
+ el("umtResultDetails").innerHTML=r.details.map((x,i)=>`
+ <div class="umtResult">
+ <b>${i+1}. ${escapeHTML(x.question)}</b><br>
+ তোমার উত্তর: ${escapeHTML(
+  x.selected_answer===null?"উত্তর দাওনি":x.options[x.selected_answer]
+ )}<br>
+ সঠিক উত্তর: ${escapeHTML(x.options[x.correct_answer])}<br>
+ <b>${x.is_correct?"সঠিক":"ভুল/উত্তর দেওয়া হয়নি"}</b><br>
+ ব্যাখ্যা: ${escapeHTML(x.explanation||"ব্যাখ্যা দেওয়া হয়নি")}
+ </div>`).join("");
+
+ currentExam=null;
+ currentAttempt=null;
+}
+
+window.umtBackToExams=function(){
+ loadExams();
+};
+
+})();
+</script>
+<!-- ===== END UNIQUE MODEL TEST ===== -->
+</body>
+</html>
